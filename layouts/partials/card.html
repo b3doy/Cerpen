@@ -1,0 +1,27 @@
+<article class="card animate-fade-up">
+  {{ if .Params.cover }}
+  <div class="card-cover">
+    <img src="{{ .Params.cover | absURL }}" alt="{{ .Title }}" loading="lazy">
+  </div>
+  {{ else }}
+  <div class="card-cover">{{ partial "icon.html" (dict "type" .Section "title" .Title) }}</div>
+  {{ end }}
+  <div class="card-body">
+    {{ if .Params.category }}
+    <span class="card-category">{{ .Params.category }}</span>
+    {{ else }}
+    <span class="card-category">{{ .Section | title }}</span>
+    {{ end }}
+    <h3 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ if .Description }}
+    <p class="card-excerpt">{{ .Description }}</p>
+    {{ else if .Summary }}
+    <p class="card-excerpt">{{ .Summary | plainify | truncate 160 }}</p>
+    {{ end }}
+    <div class="card-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+      {{ if .Params.wordcount }}<span>{{ .Params.wordcount }} kata</span>{{ end }}
+      {{ if .Params.readingtime }}<span>{{ .Params.readingtime }} min baca</span>{{ end }}
+    </div>
+  </div>
+</article>

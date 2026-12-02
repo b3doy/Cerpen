@@ -1,0 +1,56 @@
+baseURL = 'https://bedoy-writes.github.io/'
+languageCode = 'id'
+title = 'Bedoy Writes'
+
+[params]
+  author = 'Bedoy'
+  description = 'Kumpulan prosa, puisi, cerpen, dan antologi karya Bedoy. Realisme emosional dengan simbolisme kelam.'
+  keywords = ['prosa', 'puisi', 'cerpen', 'antologi', 'sastra', 'indonesia', 'bedoy']
+  timezone = 'Asia/Jakarta'
+  
+  # Social
+  github = 'https://github.com/bedoy-writes'
+  telegram = 'https://t.me/bedoy_writes'
+  
+  # Display
+  postsPerPage = 10
+  showReadingTime = true
+  showWordCount = true
+
+[menu]
+  [[menu.main]]
+    name = 'Beranda'
+    url = '/'
+    weight = 10
+  [[menu.main]]
+    name = 'Buku & Antologi'
+    url = '/buku/'
+    weight = 20
+  [[menu.main]]
+    name = 'Cerpen & Prosa'
+    url = '/cerpen/'
+    weight = 30
+  [[menu.main]]
+    name = 'Tentang'
+    url = '/about/'
+    weight = 40
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    style = 'monokai'
+    lineNos = false
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+  page = ['HTML']
+
+[taxonomies]
+  category = 'categories'
+  tag = 'tags'
+  series = 'series'
+
+[build]
+  writeStats = true

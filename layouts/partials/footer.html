@@ -1,0 +1,15 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <p class="copyright">&copy; {{ now.Year }} {{ .Site.Title }}. Seluruh hak cipta dilindungi.</p>
+      <p class="credit">Dibangun dengan <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a> & Tema custom.</p>
+      <div class="footer-links">
+        <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
+        <span class="sep">·</span>
+        <a href="{{ .Site.Params.telegram }}" target="_blank" rel="noopener" aria-label="Telegram">Telegram</a>
+        <span class="sep">·</span>
+        <a href='{{ "index.xml" | relURL }}'>RSS</a>
+      </div>
+    </div>
+  </div>
+</footer>

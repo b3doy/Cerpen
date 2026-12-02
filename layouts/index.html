@@ -1,0 +1,58 @@
+{{ define "main" }}
+<section class="hero animate-fade-up">
+  <div class="container">
+    <h1 class="hero-title">{{ .Site.Title }}</h1>
+    <p class="hero-subtitle">{{ .Site.Params.description }}</p>
+    <div class="hero-divider"></div>
+    <div class="hero-links">
+      <a href="/buku/" class="btn btn-primary">Jelajahi Karya</a>
+      <a href="/cerpen/" class="btn btn-secondary">Baca Cerpen</a>
+    </div>
+  </div>
+</section>
+
+<section class="featured">
+  <div class="container">
+    <header class="section-header animate-fade-up delay-1">
+      <h2>Karya Utama</h2>
+      <p>Antologi, novel, dan kumpulan prosa yang telah tersusun</p>
+    </header>
+    <div class="card-grid">
+      {{ range first 6 (where .Site.RegularPages "Section" "buku") }}
+      {{ partial "card.html" . }}
+      {{ end }}
+    </div>
+    <div class="text-center" style="margin-top: var(--space-xl);">
+      <a href="/buku/" class="btn btn-outline">Lihat Semua Buku & Antologi →</a>
+    </div>
+  </div>
+</section>
+
+<section class="latest">
+  <div class="container">
+    <header class="section-header animate-fade-up delay-1">
+      <h2>Cerpen & Prosa Terbaru</h2>
+      <p>Kumpulan cerita pendek dan prosa terbaru</p>
+    </header>
+    <div class="card-grid">
+      {{ range first 6 (where .Site.RegularPages "Section" "cerpen") }}
+      {{ partial "card.html" . }}
+      {{ end }}
+    </div>
+    <div class="text-center" style="margin-top: var(--space-xl);">
+      <a href="/cerpen/" class="btn btn-outline">Baca Semua Cerpen →</a>
+    </div>
+  </div>
+</section>
+
+<section class="about-preview">
+  <div class="container">
+    <div class="about-card animate-fade-up">
+      <h2>Tentang Penulis</h2>
+      <p>{{ .Site.Params.description }}</p>
+      <p>Gaya penulisan: <em>Realisme Emosional dengan Simbolisme Kelam</em> — multi-perspektif fragmenter, show-don't-tell ekstrem detail sensorik, dialog natural, metafora fisik untuk luka batin, ending terbuka.</p>
+      <a href="/about/" class="btn btn-primary" style="margin-top: var(--space-md);">Baca Selengkapnya</a>
+    </div>
+  </div>
+</section>
+{{ end }}

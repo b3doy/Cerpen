@@ -1,0 +1,11 @@
+{{ $type := .type }}
+{{ $icons := dict 
+  "buku" "📚" 
+  "antologi" "📖" 
+  "cerpen" "📝" 
+  "prosa" "📄" 
+  "novel" "📕" 
+  "puisi" "🎭" 
+  "about" "✍️"
+}}
+<div style="font-size: 3rem;">{{ index $icons $type | default "📄" }}</div>
